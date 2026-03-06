@@ -1,0 +1,139 @@
+""<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Selection</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+    <script
+      src="https://kit.fontawesome.com/a076d05399.js"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f4f4f4;
+        margin: 0;
+        flex-direction: column;
+      }
+      .container {
+        text-align: center;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+      }
+      .button-container {
+        margin-top: 20px;
+      }
+      .btn {
+        display: inline-block;
+        margin: 10px;
+        padding: 10px 20px;
+        text-decoration: none;
+        color: white;
+        background-color: #007bff;
+        border-radius: 5px;
+        font-size: 18px;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background-color: #0056b3;
+      }
+      .about-btn {
+        margin-top: 15px;
+        font-size: 16px;
+        color: #555;
+        background: none;
+        border: none;
+        cursor: pointer;
+        text-decoration: underline;
+      }
+      .about-section {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+      .about-content {
+        background: #fff;
+        color: #333;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 600px;
+        position: relative;
+      }
+      .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 20px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Electronic Product Database Management System</h1>
+      <p>Manage and track electronic products efficiently</p>
+
+      <div class="button-container">
+        <a href="/employee_login" class="btn"
+          ><i class="fas fa-user-tie"></i> Employee Login</a
+        >
+        <a href="/client_login" class="btn"
+          ><i class="fas fa-users"></i> Client Login</a
+        >
+      </div>
+
+      <button class="about-btn" onclick="showAbout()">About Our Project</button>
+    </div>
+
+    <div class="about-section" id="aboutSection">
+      <div class="about-content">
+        <span class="close-btn" onclick="closeAbout()">✖</span>
+        <h2>About Our Project</h2>
+        <p>
+          <strong>Project Name:</strong> Electronic Product Database Management
+          System
+        </p>
+        <p>
+          This system helps in managing electronic product inventories, tracking
+          sales, and streamlining product transactions efficiently.
+        </p>
+        <h3>Our Team</h3>
+        <p>Prathviraj Bhat, Pranav Kumar, Ronith J Salian, Rajath Shetty</p>
+      </div>
+    </div>
+
+    <script>
+      function showAbout() {
+        document.getElementById("aboutSection").style.display = "flex";
+      }
+      function closeAbout() {
+        document.getElementById("aboutSection").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
+""

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <h1>Welcome to Electronic Product Management</h1>
+
+    <button onclick="location.href='/client'">Login as Client</button>
+    <button onclick="location.href='/employee'">Login as Employee</button>
+
+    <!-- Logout Button -->
+    <button onclick="logout()">Logout</button>
+
+    <script>
+      function logout() {
+        fetch("/logout", { method: "GET" }) // Call Flask logout route
+          .then((response) => {
+            if (response.ok) {
+              window.location.href = "/"; // Redirect to home page
+            } else {
+              alert("Logout failed!");
+            }
+          })
+          .catch((error) => console.error("Error:", error));
+      }
+    </script>
+  </body>
+</html>

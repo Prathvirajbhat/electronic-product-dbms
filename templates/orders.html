@@ -1,0 +1,22 @@
+<table>
+  <tr>
+    <th>Order ID</th>
+    <th>Customer ID</th>
+    <th>Product ID</th>
+    <th>Quantity</th>
+    <th>Total Price</th>
+    <th>Payment Mode</th>
+    <th>Order Date</th>
+  </tr>
+  {% for order in orders %}
+  <tr>
+    <td>{{ order.order_id }}</td>
+    <td>{{ order.customer_id }}</td>
+    <td>{{ order.product_id }}</td>
+    <td>{{ order.quantity }}</td>
+    <td>{{ order.total_price }}</td>
+    <td>{{ order.payment_mode }}</td>
+    <td>{{ order.order_date }}</td>
+  </tr>
+  {% endfor %}
+</table>

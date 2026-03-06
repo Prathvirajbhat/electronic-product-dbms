@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Login</title>
+  </head>
+  <body>
+    <h2>Employee Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Enter Username" required />
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter Password"
+        required
+      />
+      <button type="submit">Login</button>
+    </form>
+    <p id="message"></p>
+
+    <script>
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          let username = document.getElementById("username").value;
+          let password = document.getElementById("password").value;
+
+          let response = await fetch("http://127.0.0.1:5000/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+
+          let data = await response.json();
+          document.getElementById("message").innerText =
+            data.message || data.error;
+
+          if (response.ok) {
+            alert("Login Successful! Redirecting...");
+            // Redirect based on role (admin → dashboard, sales → sales page)
+            if (data.role === "admin") {
+              window.location.href = "admin_dashboard.html";
+            } else {
+              window.location.href = "sales_dashboard.html";
+            }
+          }
+        });
+    </script>
+  </body>
+</html>
